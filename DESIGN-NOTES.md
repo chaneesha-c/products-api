@@ -1,0 +1,3 @@
+1. **Modularity -** Applying the Dependency Inversion Principle in `ProductService.java` decouples business logic from storage mechanics by depending strictly on the `ProductRepository` interface rather than a concrete collection.
+2. **Testability -** Constructor injection in `ProductController.java` and `ProductService.java` allows unit tests to instantiate both classes directly with `new` and pass mock or stub collaborators without starting the Spring container.
+3. **The swap test -** Migrating from in-memory storage to a relational database would only require adding a new `@Repository` implementation of `ProductRepository` (such as `JdbcProductRepository`), leaving `ProductService.java` and `ProductController.java` completely unchanged.

@@ -1,6 +1,7 @@
 package uk.ac.westminster.products_api;
 
 import org.springframework.stereotype.Service;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -8,43 +9,37 @@ import java.util.Optional;
 @Service
 public class ProductService {
 
-    private final List<Product> products = new ArrayList<>();
-    private Long nextId = 1L;
+    private final ProductRepository repository;
 
-    public ProductService() {
-        addProduct(new DigitalProduct(null, "ebook", 20.20, "https://download.com/ebook.pdf", 4.2));
-        addProduct(new PhysicalProduct(null, "wireless mouse", 30.20, 0.25, "12cm x 6cm x 3cm"));
+    public ProductService(ProductRepository repository) {
+        this.repository = repository;
     }
 
     public List<Product> getAllProducts() {
-        return products;
+        return repository.findAll();
     }
 
     public Product addProduct(Product product) {
-        product.setId(nextId++);
-        products.add(product);
-        return product;
+        return repository.save(product);
     }
 
     public Optional<Product> getProductById(Long id) {
-        return products.stream()
-                .filter(p -> p.getId().equals(id))
-                .findFirst();
+        return repository.findById(id);
     }
 
     public void deleteProduct(Long id) {
-        products.removeIf(p -> p.getId().equals(id));
+        repository.delete(id);
     }
 
     public List<Product> findByName(String name) {
-        return products.stream()
+        return repository.findAll().stream()
                 .filter(p -> p.getName().contains(name))
                 .toList();
     }
 
     public List<String> getAllSummaries() {
         List<String> summaries = new ArrayList<>();
-        for (Product p : products) {
+        for (Product p : repository.findAll()) {
             summaries.add(p.getSummary());
         }
         return summaries;
